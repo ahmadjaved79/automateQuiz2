@@ -1,42 +1,80 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
   --color-primary: #4f46e5;
+  --color-primary-light: #eef2ff;
   --color-secondary: #9333ea;
   --color-accent: #10b981;
   --color-dark: #111827;
-  --color-light: #f3f4f6;
+  --color-light: #f8fafc;
   --font-sans: "Inter", sans-serif;
   --font-display: "Poppins", sans-serif;
 }
+
 @layer base {
-  body {
-    @apply bg-slate-50 text-slate-900 font-sans antialiased;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight;
-  }
+  * { box-sizing: border-box; }
+  html, body, #root { height: 100%; margin: 0; padding: 0; }
+  body { @apply bg-slate-50 text-slate-900 font-sans antialiased; overflow-x: hidden; }
+  h1, h2, h3, h4, h5, h6 { @apply font-display tracking-tight; }
 }
 
 @layer components {
-  .glass-card {
-    @apply bg-white/90 backdrop-blur-xl border border-white/60 shadow-2xl;
-  }
-  
-  .btn-primary {
-    @apply bg-gradient-to-r from-sky-500 to-emerald-500 text-white font-semibold px-6 py-3 rounded-2xl shadow-xl hover:shadow-2xl hover:opacity-95 transition-all duration-300;
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    z-index: 40;
+    overflow-y: auto;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.05);
   }
 
-  .game-card {
-    @apply bg-white/95 border border-slate-200 shadow-2xl rounded-[28px] transition-transform duration-300 ease-out;
-  }
-  .game-card:hover {
-    transform: translateY(-6px) scale(1.01);
+  .main-content {
+    margin-left: 240px;
+    min-height: 100vh;
+    background: #f8fafc;
   }
 
-  .floating-emoji {
-    @apply pointer-events-none rounded-full bg-sky-500/90 text-white shadow-[0_25px_70px_rgba(14,165,233,0.3)] flex items-center justify-center text-2xl;
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #475569;
+    transition: all 0.15s;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
   }
+  .nav-item:hover { background: #f1f5f9; color: #1e293b; }
+  .nav-item.active { background: #eef2ff; color: #4f46e5; font-weight: 600; }
+
+  .stat-card { @apply bg-white rounded-2xl p-5 border border-slate-100 shadow-sm; }
+  .section-card { @apply bg-white rounded-2xl border border-slate-100 shadow-sm p-6; }
+  .exam-card { @apply bg-white border border-slate-100 shadow-sm rounded-2xl p-5 transition-all duration-200; }
+  .exam-card:hover { @apply border-indigo-200 shadow-md; transform: translateY(-2px); }
+
+  .btn-primary { @apply bg-indigo-600 text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-indigo-700 transition-colors duration-150 text-sm; }
+  .btn-ghost   { @apply bg-slate-100 text-slate-700 font-semibold px-5 py-2.5 rounded-xl hover:bg-slate-200 transition-colors duration-150 text-sm; }
+
+  .badge { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+  .score-high  { @apply bg-emerald-50 text-emerald-700; }
+  .score-mid   { @apply bg-amber-50   text-amber-700;   }
+  .score-low   { @apply bg-rose-50    text-rose-700;    }
+
+  .rank-1 { background: #fef3c7; color: #92400e; }
+  .rank-2 { background: #f1f5f9; color: #475569; }
+  .rank-3 { background: #ffedd5; color: #9a3412; }
+  .rank-n { background: #eef2ff; color: #4f46e5; }
 }
