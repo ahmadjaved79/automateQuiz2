@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4f46e5;
+  --color-secondary: #9333ea;
+  --color-accent: #10b981;
+  --color-dark: #111827;
+  --color-light: #f3f4f6;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Poppins", sans-serif;
+}
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/90 backdrop-blur-xl border border-white/60 shadow-2xl;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-sky-500 to-emerald-500 text-white font-semibold px-6 py-3 rounded-2xl shadow-xl hover:shadow-2xl hover:opacity-95 transition-all duration-300;
+  }
+
+  .game-card {
+    @apply bg-white/95 border border-slate-200 shadow-2xl rounded-[28px] transition-transform duration-300 ease-out;
+  }
+  .game-card:hover {
+    transform: translateY(-6px) scale(1.01);
+  }
+
+  .floating-emoji {
+    @apply pointer-events-none rounded-full bg-sky-500/90 text-white shadow-[0_25px_70px_rgba(14,165,233,0.3)] flex items-center justify-center text-2xl;
+  }
+}
