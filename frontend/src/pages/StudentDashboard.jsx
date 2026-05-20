@@ -256,7 +256,7 @@ const StudentDashboard = () => {
                       transition={{ delay: idx * 0.05 }}
                       className="game-card flex flex-col md:flex-row justify-between items-start md:items-center gap-4 overflow-hidden min-w-0"
                     >
-                      <div className="space-y-1 min-w-0">
+                      <div className="space-y-1 min-w-0 pb-4 md:pb-0">
                         <div className="flex flex-wrap items-center gap-2 min-w-0">
                           <h3 className="text-lg font-bold text-slate-800 break-words max-w-full">{res.exam?.title || 'Generated Exam'}</h3>
                           <span className="text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-600 rounded whitespace-normal">
